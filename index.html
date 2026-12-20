@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Çok Satıcılı E-Ticaret Platformu</title>
+  <meta name="description" content="Nesne Yönelimli Programlama dersi projesi: Java ile yazılmış çok satıcılı e-ticaret uygulamasının web sürümü.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+  <link rel="stylesheet" href="stil.css">
+  <!-- CheerpJ: Java .class dosyalarını tarayıcıda çalıştıran araç -->
+  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+</head>
+<body>
+
+<!-- Her <section class="ekran"> JavaFX sürümündeki bir .fxml dosyasının karşılığıdır.
+     Aynı anda sadece biri görünür (bkz. uygulama.js → ekranAc). -->
+<main>
+
+  <!-- ===== AÇILIŞ: Java yüklenirken görünür ===== -->
+  <section class="ekran dar" id="yukleniyor">
+    <h1>E-Ticaret Platformu</h1>
+    <div class="cubuk" id="yuklemeCubugu"><span></span></div>
+    <p id="yuklemeMetni" role="status">Java başlatılıyor… İlk açılış 10–20 saniye sürebilir.</p>
+  </section>
+
+  <!-- ===== giris.fxml ===== -->
+  <section class="ekran dar" id="giris" hidden>
+    <h1>E-Ticaret Platformu</h1>
+    <p>Hesabınıza giriş yapın</p>
+    <form id="girisFormu" class="form" novalidate>
+      <label>Email <input id="girisEmail" type="email" autocomplete="off"></label>
+      <label>Şifre <input id="girisSifre" type="password" autocomplete="off"></label>
+      <button class="ana">Giriş Yap</button>
+      <button type="button" id="kayitEkraninaGit">Hesabın yok mu? Kayıt Ol</button>
+    </form>
+    <div class="ornekler">
+      <p>Denemek için örnek bir hesap seçin:</p>
+      <div class="satir">
+        <button type="button" data-email="ali@mail.com" data-sifre="1234">Müşteri</button>
+        <button type="button" data-email="tekno@eticaret.com" data-sifre="1234">Satıcı</button>
+        <button type="button" data-email="admin@eticaret.com" data-sifre="admin123">Admin</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== kayit.fxml ===== -->
+  <section class="ekran dar" id="kayit" hidden>
+    <h1>Kayıt Ol</h1>
+    <form id="kayitFormu" class="form" novalidate>
+      <div class="satir">
+        <label class="secenek"><input type="radio" name="rol" id="musteriSecenegi" checked> Müşteri</label>
+        <label class="secenek"><input type="radio" name="rol" id="saticiSecenegi"> Satıcı</label>
+      </div>
+      <label>Ad Soyad <input id="kayitAd" autocomplete="off"></label>
+      <label>Email <input id="kayitEmail" type="email" autocomplete="off"></label>
+      <label>Şifre (en az 4 karakter) <input id="kayitSifre" type="password" autocomplete="new-password"></label>
+      <label id="magazaKutusu" hidden>Mağaza adı <input id="kayitMagaza" autocomplete="off"></label>
+      <p class="not">Bu bir ders projesi. Gerçek şifrenizi yazmayın.</p>
+      <button class="ana">Kayıt Ol</button>
+      <button type="button" id="giriseDon">Girişe Dön</button>
+    </form>
+  </section>
+
+  <!-- ===== musteri_ana.fxml ===== -->
+  <section class="ekran" id="musteriAna" hidden>
+    <header class="ust">
+      <h1 id="hosgeldinEtiketi">Hoş geldiniz</h1>
+      <nav class="satir">
+        <button id="sepeteGit">Sepetim</button>
+        <button id="siparislereGit">Siparişlerim</button>
+        <button class="cikis">Çıkış</button>
+      </nav>
+    </header>
+    <form id="bakiyeFormu" class="satir bakiye" novalidate>
+      <strong id="bakiyeEtiketi"></strong>
+      <input id="bakiyeAlani" inputmode="decimal" placeholder="Tutar" aria-label="Yüklenecek tutar">
+      <button>Bakiye Yükle</button>
+    </form>
+
+    <!-- Her form urunAra(...) metodunun farklı bir overload'unu çağırır -->
+    <div class="aramalar">
+      <form id="kelimeFormu" class="satir" novalidate>
+        <input id="aramaAlani" placeholder="İsim veya kategori, ör. telefon" aria-label="İsim veya kategori">
+        <button>Ara</button>
+      </form>
+      <form id="kategoriFormu" class="satir" novalidate>
+        <select id="kategoriKutusu" aria-label="Kategori"><option value="">Kategori</option></select>
+        <input id="kategoriMaxAlani" inputmode="decimal" placeholder="En fazla TL" aria-label="Kategoride en fazla fiyat">
+        <button>Kategoride Ara</button>
+      </form>
+      <form id="aralikFormu" class="satir" novalidate>
+        <input id="minFiyatAlani" inputmode="decimal" placeholder="En az TL" aria-label="En az fiyat">
+        <input id="maxFiyatAlani" inputmode="decimal" placeholder="En fazla TL" aria-label="En fazla fiyat">
+        <button>Aralıkta Ara</button>
+      </form>
+    </div>
+    <div class="satir arac">
+      <span id="durumEtiketi" role="status"></span>
+      <button id="tumunuGoster">Tümünü Göster</button>
+      <button id="ucuzdanPahaliya">Fiyat ↑</button>
+      <button id="pahalidanUcuza">Fiyat ↓</button>
+    </div>
+    <div id="urunKartlari" class="kartlar"></div>
+  </section>
+
+  <!-- ===== sepet.fxml ===== -->
+  <section class="ekran" id="sepet" hidden>
+    <header class="ust">
+      <h1>Sepetim</h1>
+      <nav class="satir"><strong id="sepetBakiye"></strong><button class="alisveriseDon">Alışverişe Dön</button></nav>
+    </header>
+    <div class="tablo"><table id="sepetTablosu"></table></div>
+    <div class="ozet">
+      <span id="urunToplamEtiketi"></span>
+      <span id="kargoToplamEtiketi"></span>
+      <strong id="genelToplamEtiketi"></strong>
+      <button class="ana" id="siparisVer">Siparişi Ver</button>
+    </div>
+  </section>
+
+  <!-- ===== siparislerim.fxml ===== -->
+  <section class="ekran" id="siparislerim" hidden>
+    <header class="ust">
+      <h1>Siparişlerim</h1>
+      <nav class="satir"><button class="alisveriseDon">Alışverişe Dön</button></nav>
+    </header>
+    <div class="tablo"><table id="siparisTablosu"></table></div>
+  </section>
+
+  <!-- ===== satici_panel.fxml ===== -->
+  <section class="ekran" id="saticiPanel" hidden>
+    <header class="ust">
+      <h1 id="saticiBaslik">Satıcı Paneli</h1>
+      <nav class="satir"><button class="cikis">Çıkış</button></nav>
+    </header>
+
+    <h2>Ürünlerim</h2>
+    <div class="ikili">
+      <div class="tablo"><table id="saticiUrunTablosu"></table></div>
+      <div class="yan">
+        <form id="urunFormu" class="form" novalidate>
+          <h3 id="formBasligi">Yeni ürün</h3>
+          <label>Kategori <select id="urunKategori"><option value="">Kategori seçin</option></select></label>
+          <label>Ürün adı <input id="urunAd"></label>
+          <label>Fiyat (TL) <input id="urunFiyat" inputmode="decimal"></label>
+          <label>Stok adedi <input id="urunStok" inputmode="numeric"></label>
+          <label><span id="ozelAlanEtiketi">Özel bilgi</span> <input id="ozelAlan"></label>
+          <button class="ana" id="urunKaydet">Yeni Ekle</button>
+          <button type="button" id="formuTemizle">Formu Temizle</button>
+        </form>
+        <form id="indirimFormu" class="form" novalidate hidden>
+          <label>İndirim oranı (%) <input id="indirimAlani" inputmode="decimal" placeholder="ör. 20"></label>
+          <button>İndirim Uygula</button>
+        </form>
+      </div>
+    </div>
+
+    <h2>Gelen Siparişler</h2>
+    <div class="tablo"><table id="gelenSiparisTablosu"></table></div>
+    <h2>Satış Raporu</h2>
+    <pre id="saticiRaporu"></pre>
+  </section>
+
+  <!-- ===== admin_panel.fxml ===== -->
+  <section class="ekran" id="adminPanel" hidden>
+    <header class="ust">
+      <h1>Admin Paneli</h1>
+      <nav class="satir"><button class="cikis">Çıkış</button></nav>
+    </header>
+    <h2>Satıcı Başvuruları</h2>
+    <p id="bekleyenEtiketi"></p>
+    <div class="tablo"><table id="saticiTablosu"></table></div>
+    <h2>Kullanıcılar</h2>
+    <div class="tablo"><table id="kullaniciTablosu"></table></div>
+    <h2>Siparişler</h2>
+    <div class="tablo"><table id="tumSiparisTablosu"></table></div>
+    <h2>Platform Raporu</h2>
+    <pre id="platformRaporu"></pre>
+  </section>
+</main>
+
+<footer>
+  <p>Nesne Yönelimli Programlama dersi projesidir; gerçek satış veya ödeme yapılmaz.
+     Girdiğiniz veriler sunucuya gönderilmez, yalnızca bu tarayıcıda saklanır.</p>
+  <p><button type="button" class="baglanti" id="verileriSifirla">Örnek verilere dön</button>
+     · Built with <a href="https://cheerpj.com">CheerpJ</a></p>
+</footer>
+
+<!-- JavaFX'teki Alert'in karşılığı -->
+<dialog id="mesajKutusu" aria-labelledby="mesajBasligi">
+  <h2 id="mesajBasligi"></h2>
+  <p id="mesajMetni"></p>
+  <form method="dialog" class="satir">
+    <button value="iptal" id="mesajIptal">İptal</button>
+    <button value="tamam" class="ana" id="mesajTamam">Tamam</button>
+  </form>
+</dialog>
+
+<script type="module" src="uygulama.js"></script>
+</body>
+</html>

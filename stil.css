@@ -1,0 +1,118 @@
+/* Sade görünüm: renkler en üstte tanımlı, koyu tema için yeniden tanımlanıyor. */
+:root {
+  --zemin: #f3f5f4;
+  --yuzey: #ffffff;
+  --metin: #17211d;
+  --soluk: #55635d;
+  --cizgi: #d3dad7;
+  --ana: #0b6b50;
+  --ana-ustu: #ffffff;
+  --hata: #a92c1f;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zemin: #111715;
+    --yuzey: #1a2320;
+    --metin: #e6ece9;
+    --soluk: #9fafa8;
+    --cizgi: #33403b;
+    --ana: #58c9a3;
+    --ana-ustu: #07231a;
+    --hata: #ff9a8c;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--zemin);
+  color: var(--metin);
+  font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 1.5rem; line-height: 1.25; margin: 0; }
+h2 { font-size: 1.15rem; margin: 32px 0 10px; }
+h3 { font-size: 1rem; margin: 0; }
+
+/* ---- Giriş / kayıt gibi dar ekranlar ---- */
+.dar { max-width: 380px; margin: 6vh auto 0; text-align: center; }
+.dar .form { text-align: left; margin-top: 20px; }
+.ornekler { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--cizgi); color: var(--soluk); }
+.ornekler .satir { justify-content: center; }
+.not { margin: 0; font-size: .875rem; color: var(--soluk); }
+.cubuk { height: 4px; margin: 24px 0; background: var(--cizgi); overflow: hidden; border-radius: 2px; }
+.cubuk span { display: block; width: 35%; height: 100%; background: var(--ana); animation: kay 1.4s ease-in-out infinite alternate; }
+@keyframes kay { to { transform: translateX(186%); } }
+@media (prefers-reduced-motion: reduce) { .cubuk span { animation: none; width: 100%; } }
+
+/* ---- Form elemanları ---- */
+.form { display: grid; gap: 12px; }
+.form label { display: grid; gap: 4px; font-size: .9rem; color: var(--soluk); }
+.form .secenek { display: flex; align-items: center; gap: 6px; font-size: 1rem; color: var(--metin); }
+.secenek input { width: auto; }
+input, select, button { font: inherit; color: inherit; min-height: 40px; border-radius: 6px; border: 1px solid var(--cizgi); }
+input, select { width: 100%; min-width: 0; padding: 6px 10px; background: var(--yuzey); }
+input[type="radio"] { min-height: 0; }
+button { padding: 6px 14px; background: var(--yuzey); cursor: pointer; white-space: nowrap; }
+button:hover { border-color: var(--ana); }
+button.ana { background: var(--ana); border-color: var(--ana); color: var(--ana-ustu); font-weight: 600; }
+button:disabled, select:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 2px solid var(--ana); outline-offset: 2px; }
+button.baglanti { border: 0; min-height: 0; padding: 0; background: none; color: inherit; text-decoration: underline; }
+body.mesgul { cursor: progress; }
+
+.satir { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ust { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+/* ---- Müşteri ana ekranı ---- */
+.bakiye input { width: 110px; }
+.aramalar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px; margin: 16px 0; }
+.aramalar .satir { flex-wrap: nowrap; }
+.aramalar select { min-width: 116px; }
+.arac { margin-bottom: 12px; }
+.arac span { flex: 1 1 200px; color: var(--soluk); }
+.kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+.kart { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 8px; }
+.kart .soluk { color: var(--soluk); font-size: .9rem; }
+.kart .fiyat { font-size: 1.25rem; font-weight: 700; margin-top: auto; padding-top: 8px; }
+.kart .satir { margin-top: 8px; flex-wrap: nowrap; }
+.kart .satir input { flex: 0 0 52px; }
+.kart .satir .ana { flex: 1; }
+
+/* ---- Tablolar: dar ekranda sayfa değil, tablo yana kayar ---- */
+.tablo { overflow-x: auto; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--cizgi); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: .85rem; color: var(--soluk); font-weight: 600; white-space: nowrap; }
+td.sayi, th.sayi { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.bos { color: var(--soluk); text-align: center; padding: 24px; }
+td .satir { flex-wrap: nowrap; justify-content: flex-end; }
+td button { min-height: 34px; padding: 3px 10px; }
+.ozet { display: grid; justify-items: end; gap: 4px; margin-top: 16px; }
+.ozet strong { font-size: 1.2rem; }
+.ozet button { margin-top: 8px; }
+
+.ikili { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; align-items: start; }
+.yan { display: grid; gap: 20px; }
+@media (max-width: 860px) { .ikili { grid-template-columns: minmax(0, 1fr); } }
+
+pre { margin: 0; padding: 14px; overflow-x: auto; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 8px; font: .9rem/1.5 ui-monospace, Consolas, monospace; }
+
+/* ---- Mesaj kutusu ---- */
+dialog { width: min(560px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--cizgi); border-radius: 10px; background: var(--yuzey); color: var(--metin); }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+dialog h2 { margin: 0 0 8px; }
+dialog.hata h2 { color: var(--hata); }
+dialog p { margin: 0 0 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+dialog .satir { justify-content: flex-end; }
+
+footer { padding: 20px 16px; border-top: 1px solid var(--cizgi); text-align: center; font-size: .85rem; color: var(--soluk); }
+footer p { max-width: 70ch; margin: 4px auto; }
+footer a { color: inherit; }
